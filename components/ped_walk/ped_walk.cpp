@@ -11,6 +11,7 @@ void PedWalk::setup() {
   pinMode(DW, OUTPUT);
   digitalWrite(DW, LOW);
   digitalWrite(W, LOW);
+  ESP_LOGI(TAG, "PedWalk setup()");
 }
 
 void PedWalk::loop() {
@@ -30,6 +31,7 @@ void PedWalk::task_500ms_() {
   static int flash_cycle_counter = 0;
   static int solid_DW_counter = 0;
   static int solid_W_counter = 0;
+  ESP_LOGD(TAG, "cycle_state=%d", cycle_state);
 
   switch (cycle_state) {
     case 0:
