@@ -5,9 +5,9 @@
 #include <Arduino.h>
 
 namespace esphome {
-namespace ped_walk_1 {
+namespace ped_walk {
 
-class PedWalk1 : public Component, public api::CustomAPIDevice {
+class PedWalk : public Component, public api::CustomAPIDevice {
  public:
   static const uint8_t W = 33;
   static const uint8_t DW = 32;
@@ -19,5 +19,5 @@ class PedWalk1 : public Component, public api::CustomAPIDevice {
   void task_500ms_();
 };
 
-}  // namespace ped_walk_1
+}  // namespace ped_walk
 }  // namespace esphome

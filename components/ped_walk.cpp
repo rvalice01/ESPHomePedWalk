@@ -1,19 +1,19 @@
-#include "ped_walk_1.h"
+#include "ped_walk.h"
 #include "esphome/core/log.h"
 
 namespace esphome {
-namespace ped_walk_1 {
+namespace ped_walk {
 
-static const char *const TAG = "ped_walk_1";
+static const char *const TAG = "ped_walk";
 
-void PedWalk1::setup() {
+void PedWalk::setup() {
   pinMode(W, OUTPUT);
   pinMode(DW, OUTPUT);
   digitalWrite(DW, LOW);
   digitalWrite(W, LOW);
 }
 
-void PedWalk1::loop() {
+void PedWalk::loop() {
   static unsigned long previous_time = 0;
 
   const unsigned long current_time = millis();
@@ -25,7 +25,7 @@ void PedWalk1::loop() {
   }
 }
 
-void PedWalk1::task_500ms_() {
+void PedWalk::task_500ms_() {
   static int cycle_state = 0;
   static int flash_cycle_counter = 0;
   static int solid_DW_counter = 0;
@@ -73,5 +73,5 @@ void PedWalk1::task_500ms_() {
   }
 }
 
-}  // namespace ped_walk_1
+}  // namespace ped_walk
 }  // namespace esphome
