@@ -44,7 +44,7 @@ void PedWalk::task_500ms_() {
       digitalWrite(DW, LOW);
       cycle_state = 0;
       flash_cycle_counter++;
-      if (flash_cycle_counter > 19) {
+      if (flash_cycle_counter >= PED_WALK_FLASH_CYCLE) {
         cycle_state = 3;
         flash_cycle_counter = 0;
       }
@@ -53,7 +53,7 @@ void PedWalk::task_500ms_() {
     case 3:
       digitalWrite(DW, HIGH);
       solid_DW_counter++;
-      if (solid_DW_counter > 20) {
+      if (solid_DW_counter > PED_WALK_DW_SOLID) {
         cycle_state = 4;
         solid_DW_counter = 0;
       }
@@ -63,7 +63,7 @@ void PedWalk::task_500ms_() {
       digitalWrite(DW, LOW);
       digitalWrite(W, HIGH);
       solid_W_counter++;
-      if (solid_W_counter > 40) {
+      if (solid_W_counter > PED_WALK_W_SOLID) {
         cycle_state = 0;
         solid_W_counter = 0;
       }
